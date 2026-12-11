@@ -1,9 +1,8 @@
-package info.gianlucacosta.helios.fx.application
-
-import javafx.application.Application
-import javafx.stage.Stage
+package info.gianlucacosta.helios.fx.app
 
 import info.gianlucacosta.helios.fx.Includes._
+import javafx.application.Application
+import javafx.stage.Stage
 
 
 /**

@@ -1,9 +1,7 @@
-package info.gianlucacosta.helios.fx.application
-
-import javafx.stage.Stage
+package info.gianlucacosta.helios.fx.app
 
 import info.gianlucacosta.helios.fx.dialogs.Alerts
-
+import javafx.stage.Stage
 import scalafx.application.Platform
 
 

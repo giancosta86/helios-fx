@@ -1,6 +1,6 @@
 package info.gianlucacosta.helios.fx.dialogs.about
 
-import info.gianlucacosta.helios.fx.application.AppInfo
+import info.gianlucacosta.helios.fx.app.AppInfo
 import javafx.fxml.FXMLLoader
 import scalafx.scene.control.Alert.AlertType
 import scalafx.scene.control.{Alert, ButtonBar, ButtonType}

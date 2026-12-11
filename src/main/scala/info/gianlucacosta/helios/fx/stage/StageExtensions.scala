@@ -1,7 +1,6 @@
 package info.gianlucacosta.helios.fx.stage
 
-import info.gianlucacosta.helios.fx.application.AppInfo
-
+import info.gianlucacosta.helios.fx.app.AppInfo
 import scala.collection.JavaConversions._
 import scala.language.implicitConversions
 import scalafx.stage.Stage

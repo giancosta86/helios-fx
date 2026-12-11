@@ -1,10 +1,10 @@
-package info.gianlucacosta.helios.fx.application
+package info.gianlucacosta.helios.fx.app
+
+import javafx.application.Application
+import scalafx.scene.image.Image
 
 import java.io.InputStream
 import java.net.URL
-import javafx.application.Application
-
-import scalafx.scene.image.Image
 
 /**
   * Abstract class designed to bootstrap a JavaFX application.

@@ -4,9 +4,9 @@ import info.gianlucacosta.helios.artifact.ArtifactInfo
 import info.gianlucacosta.helios.fx.mainicon.MainIconGallery
 import javafx.stage.Stage
 
-package object application {
+package object app {
   type AppInfo = ArtifactInfo
     with MainIconGallery
 
-  private[application] type AppStartupCallback = (AppInfo, SplashStage, Stage) => Unit
+  private[app] type AppStartupCallback = (AppInfo, SplashStage, Stage) => Unit
 }

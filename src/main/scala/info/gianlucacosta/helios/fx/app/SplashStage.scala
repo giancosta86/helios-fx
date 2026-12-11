@@ -1,7 +1,6 @@
-package info.gianlucacosta.helios.fx.application
+package info.gianlucacosta.helios.fx.app
 
 import info.gianlucacosta.helios.fx.Includes._
-
 import scalafx.Includes._
 import scalafx.application.Platform
 import scalafx.geometry.{Insets, Pos}
