@@ -8,8 +8,8 @@ import java.io.InputStream
  * Provides "mainIcon" images, at the requested sizes.
  */
 trait MainIconGallery {
-  def getInputStream(size: Int): InputStream
+  def getMainIconStream(size: Int): InputStream
 
-  def getImage(size: Int): Image =
-    new Image(getInputStream(size))
+  def getMainIconImage(size: Int): Image =
+    new Image(getMainIconStream(size))
 }

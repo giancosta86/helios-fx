@@ -7,6 +7,6 @@ import java.io.InputStream
  * from the package of the concrete class.
  */
 trait ResourceMainIconGallery extends MainIconGallery {
-  override def getInputStream(size: Int): InputStream =
+  override def getMainIconStream(size: Int): InputStream =
     getClass.getResourceAsStream(s"mainIcon${size}.png")
 }

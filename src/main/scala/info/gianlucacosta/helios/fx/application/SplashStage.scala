@@ -1,6 +1,5 @@
 package info.gianlucacosta.helios.fx.application
 
-import info.gianlucacosta.helios.apps.AppInfo
 import info.gianlucacosta.helios.fx.Includes._
 
 import scalafx.Includes._

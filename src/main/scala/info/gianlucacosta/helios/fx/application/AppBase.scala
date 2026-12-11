@@ -3,7 +3,6 @@ package info.gianlucacosta.helios.fx.application
 import javafx.application.Application
 import javafx.stage.Stage
 
-import info.gianlucacosta.helios.apps.AppInfo
 import info.gianlucacosta.helios.fx.Includes._
 
 
