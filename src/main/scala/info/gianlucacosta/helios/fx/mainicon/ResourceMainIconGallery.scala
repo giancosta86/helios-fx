@@ -8,5 +8,5 @@ import java.io.InputStream
  */
 trait ResourceMainIconGallery extends MainIconGallery {
   override def getMainIconStream(size: Int): InputStream =
-    getClass.getResourceAsStream(s"mainIcon${size}.png")
+    getClass.getResourceAsStream(s"icons/mainIcon${size}.png")
 }
