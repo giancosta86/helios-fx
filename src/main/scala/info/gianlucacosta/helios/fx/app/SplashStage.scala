@@ -18,7 +18,7 @@ import scalafx.stage.{Stage, StageStyle}
   *
   * @param appInfo The AppInfo object
   */
-class SplashStage private[application](appInfo: AppInfo) extends Stage(StageStyle.Undecorated) {
+class SplashStage private[app](appInfo: AppInfo) extends Stage(StageStyle.Undecorated) {
   title = s"Loading ${appInfo.title}..."
 
   private val statusLabel = Label {
