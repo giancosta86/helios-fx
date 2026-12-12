@@ -5,18 +5,21 @@ import scalafx.geometry.{Dimension2D, Point2D}
 
 /**
   * Generic extensions for the Point2D class
-  *
-  * @param point
   */
 class Point2DExtensions private[fx](point: Point2D) extends Point2D(point.x, point.y) {
-  def +(other: Point2D): Point2D = new Point2D(
-    x + other.x,
-    y + other.y
+  def +(delta: Delta2D): Point2D = new Point2D(
+    x + delta.x,
+    y + delta.y
   )
 
-  def -(other: Point2D): Point2D = new Point2D(
+  def -(other: Point2D): Delta2D = Delta2D(
     x - other.x,
     y - other.y
+  )
+
+  def -(delta: Delta2D): Point2D = new Point2D(
+    x - delta.x,
+    y - delta.y
   )
 
   def *(factor: Double): Point2D = new Point2D(
