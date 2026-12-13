@@ -2,33 +2,32 @@ package info.gianlucacosta.helios.fx.geometry.bottomright
 
 import scalafx.geometry.Point2D
 
+import scala.collection.{SortedMap, SortedSet}
+import scala.collection.immutable.{TreeMap, TreeSet}
+
 /**
- * Keeps track of the bottom-right coordinates of a set of [[HasBottomRight]] items,
- * returning the overall bottom-right point - which can change as the [[set]] and [[remove]] methods are called.
+ * Keeps a set of [[HasBottomRight]] items, returning the overall bottom-right point -
+ * which can change as the [[set]] and [[remove]] methods are called.
  */
 class BottomRightGroup extends HasBottomRight {
-  private var bottomRightByItem: Map[HasBottomRight, Point2D] =
-    Map()
+  private var itemsSortedByRight: SortedSet[BottomRightEntry] =
+    TreeSet()(Ordering.by(_.bottomRight.x))
 
-  private val rightFringe =
-    new Fringe(recomputeRight)
-
-  private val bottomFringe =
-    new Fringe(recomputeBottom)
+  private var itemsSortedByBottom: SortedSet[BottomRightEntry] =
+    TreeSet()(Ordering.by(_.bottomRight.y))
 
   /**
-   * Adds or updates the bottom-right coordinates of the given item.
+   * Adds or updates the given item.
    */
   def set(item: HasBottomRight): Unit = {
-    val bottomRight =
-      item.bottomRight
+    val entry =
+      BottomRightEntry(item)
 
-    bottomRightByItem +=
-      (item -> bottomRight)
+    itemsSortedByRight +=
+      entry
 
-    rightFringe.notifyItemValue(item, bottomRight.x)
-
-    bottomFringe.notifyItemValue(item, bottomRight.y)
+    itemsSortedByBottom +=
+      entry
   }
 
   /**
@@ -36,24 +35,14 @@ class BottomRightGroup extends HasBottomRight {
    * thus recomputing the overall bottom-right.
    */
   def remove(item: HasBottomRight): Unit = {
-    bottomRightByItem -=
-      item
+    val entry =
+      BottomRightEntry(item)
 
-    rightFringe.remove(item)
+    itemsSortedByRight -=
+      entry
 
-    bottomFringe.remove(item)
-  }
-
-  private def recomputeRight(): Unit = {
-    bottomRightByItem.foreach { case (item, bottomRight) =>
-      rightFringe.notifyItemValue(item, bottomRight.x)
-    }
-  }
-
-  private def recomputeBottom(): Unit = {
-    bottomRightByItem.foreach { case (item, bottomRight) =>
-      bottomFringe.notifyItemValue(item, bottomRight.y)
-    }
+    itemsSortedByBottom -=
+      entry
   }
 
   /**
@@ -62,7 +51,14 @@ class BottomRightGroup extends HasBottomRight {
    */
   override def bottomRight: Point2D =
     new Point2D(
-      rightFringe.value,
-      bottomFringe.value
+      itemsSortedByRight
+        .lastOption
+        .map(_.bottomRight.x)
+        .getOrElse(0),
+
+      itemsSortedByBottom
+        .lastOption
+        .map(_.bottomRight.y)
+        .getOrElse(0)
     )
 }
