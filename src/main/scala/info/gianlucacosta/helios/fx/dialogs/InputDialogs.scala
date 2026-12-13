@@ -1,14 +1,12 @@
 package info.gianlucacosta.helios.fx.dialogs
 
-import info.gianlucacosta.helios.mathutils.Numbers
-
 import scalafx.Includes._
 import scalafx.event.ActionEvent
 import scalafx.geometry.{Dimension2D, Insets}
 import scalafx.scene.control.Alert.AlertType
 import scalafx.scene.control._
 import scalafx.scene.layout.VBox
-
+import info.gianlucacosta.helios.maths.DoubleUtils._
 
 /**
   * Shows common input dialogs
@@ -199,12 +197,19 @@ case object InputDialogs {
     * Keeps asking for a double value, checking that it is between the given bounds and
     * showing warnings if the user inputs an invalid value.
     *
+    * * Additionally:
+    *
+    * <ul>
+    *   <li>If `maxValue` is set to [[Double.PositiveInfinity]], "INF", "+INF", "∞" and "+∞" (all case-insensitive) are supported inputs.</li>
+    *   <li>If `minValue` is set to [[Double.NegativeInfinity]], "-INF" and "-∞" (all case-insensitive) are supported inputs.</li>
+    * </ul>
+    *
     * @param message
     * @param initialValue
     * @param minValue
     * @param maxValue
     * @param header
-    * @param formatter The Double=>String function used to format numbers. Defaults to Numbers.smartString
+    * @param formatter The Double=>String function used to format numbers. Defaults to the .toSmartString extension method.
     * @return Some(input double) or None if the user canceled the dialog
     */
   def askForDouble(
@@ -213,34 +218,53 @@ case object InputDialogs {
                     minValue: Double = Double.MinValue,
                     maxValue: Double = Double.MaxValue,
                     header: String = "",
-                    formatter: Double => String = Numbers.smartString
+                    formatter: Double => String =
+                      value => value.toSmartString
                   ): Option[Double] = {
     while (true) {
-      val inputString =
+      val inputStringOption =
         askForString(
           message,
           formatter(initialValue),
           header
         )
 
-      if (inputString.isEmpty) {
-        return None
-      }
+      inputStringOption match {
+        case None =>
+          return None
 
+        case Some(inputString) =>
+          inputString.toUpperCase() match {
+            case "+INF" | "INF" | "∞" | "+∞" =>
+              if (maxValue == Double.PositiveInfinity) {
+                return Some(Double.PositiveInfinity)
+              } else {
+                Alerts.showWarning("Positive infinity is not allowed!")
+              }
 
-      try {
-        val value =
-          inputString.get.toDouble
+            case "-INF" | "-∞" =>
+              if (minValue == Double.NegativeInfinity) {
+                return Some(Double.NegativeInfinity)
+              } else {
+                Alerts.showWarning("Negative infinity is not allowed!")
+              }
 
-        if (value < minValue || value > maxValue) {
-          Alerts.showWarning(
-            s"Please, enter a number in the range [${formatter(minValue)}; ${formatter(maxValue)}]", header)
-        } else
-          return Some(value)
+            case _ =>
+              try {
+                val value =
+                  inputString.toDouble
 
-      } catch {
-        case _: NumberFormatException =>
-          Alerts.showWarning("Please, enter a numeric value", header)
+                if (value < minValue || value > maxValue) {
+                  Alerts.showWarning(
+                    s"Please, enter a number in the range [${formatter(minValue)}; ${formatter(maxValue)}]", header)
+                } else
+                  return Some(value)
+
+              } catch {
+                case _: NumberFormatException =>
+                  Alerts.showWarning("Please, enter a numeric value", header)
+              }
+          }
       }
     }
 
@@ -275,7 +299,7 @@ case object InputDialogs {
       }
 
       val longValueOption =
-        Numbers.asLong(inputDoubleResult.get)
+        inputDoubleResult.get.asLong
 
       longValueOption match {
         case Some(longValue) =>
