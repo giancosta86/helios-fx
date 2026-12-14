@@ -10,4 +10,7 @@ private case class BottomRightEntry(item: HasBottomRight)
   extends HasBottomRight {
   override val bottomRight: Point2D =
     item.bottomRight
+
+  override def toString: String =
+    s"<${item}: (${bottomRight.x}; ${bottomRight.y})>"
 }
