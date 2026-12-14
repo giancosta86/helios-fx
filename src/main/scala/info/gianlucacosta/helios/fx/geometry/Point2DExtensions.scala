@@ -75,4 +75,14 @@ class Point2DExtensions private[fx](point: Point2D) extends Point2D(point.x, poi
       math.max(point.x, 0),
       math.max(point.y, 0)
     )
+
+  /**
+   * Returns a point expressing the right-most coordinate and the bottom-most coordinate,
+   * possibly taking one from each point.
+   */
+  def mergeToBottomRight(other: Point2D): Point2D =
+    new Point2D(
+      Math.max(point.x, other.x),
+      Math.max(point.y, other.y)
+    )
 }
