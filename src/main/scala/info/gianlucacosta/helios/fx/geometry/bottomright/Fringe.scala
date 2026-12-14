@@ -3,41 +3,43 @@ package info.gianlucacosta.helios.fx.geometry.bottomright
 import scalafx.geometry.Point2D
 
 /**
- * Construct internally used by [[BottomRightTracker]] to handle a right fringe and a bottom fringe.
+ * Construct internally used by [[BottomRightGroup]] to track a right fringe and a bottom fringe.
  */
 private class Fringe(
-                      valueExtractor: (Point2D) => Double,
-                      onEmpty: () => Unit
+                      coordinateExtractor:
+                        (Point2D) => Double,
+                      onEmpty:
+                        () => Unit
                     ) {
-  private var _value: Double =
+  private var _coordinate: Double =
     0
 
-  def value: Double =
-    _value
+  def coordinate: Double =
+    _coordinate
 
   /**
    * These are the items actually on the fringe - only a subset of all the items
-   * stored in [[BottomRightTracker]].
+   * stored in [[BottomRightGroup]].
    */
-  private var items: Set[HasBottomRight] =
+  private var itemsAtCoordinate: Set[HasBottomRight] =
     Set()
 
   def notify(item: HasBottomRight): Unit = {
-    val itemValue =
-      valueExtractor(item.bottomRight())
+    val itemCoordinate =
+      coordinateExtractor(item.bottomRight)
 
-    Math.signum(itemValue - _value) match {
+    Math.signum(itemCoordinate - _coordinate) match {
       //If the item appears after the fringe, move the fringe, to contain just that item.
       case 1 =>
-        items =
+        itemsAtCoordinate =
           Set(item)
 
-        _value =
-          itemValue
+        _coordinate =
+          itemCoordinate
 
-      //If the item appears on the fringe, just add it to the fringe items.
+      //If the item appears at the coordinate of the fringe, just add it to the fringe items.
       case 0 =>
-        items +=
+        itemsAtCoordinate +=
           item
 
       //If the item appears before the fringe, be sure to remove it from the fringe.
@@ -47,11 +49,11 @@ private class Fringe(
   }
 
   def remove(item: HasBottomRight): Unit = {
-    items -=
+    itemsAtCoordinate -=
       item
 
-    if (items.isEmpty) {
-      _value =
+    if (itemsAtCoordinate.isEmpty) {
+      _coordinate =
         0
 
       onEmpty()

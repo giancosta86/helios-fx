@@ -1,8 +1,8 @@
 package info.gianlucacosta.helios.fx.geometry.bottomright
 
-import scalafx.beans.property.ReadOnlyObjectProperty
+import info.gianlucacosta.helios.facets.Facet
 import scalafx.geometry.Point2D
 
-trait HasBottomRight {
-  val bottomRight: ReadOnlyObjectProperty[Point2D]
+trait HasBottomRight extends Facet {
+  def bottomRight: Point2D
 }
