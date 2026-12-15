@@ -1,15 +1,14 @@
 package info.gianlucacosta.helios.fx.workspace
 
-import java.io.File
+import info.gianlucacosta.helios.fx.Includes._
+import info.gianlucacosta.helios.fx.dialogs.{Alerts, InputDialogs}
 import javafx.beans.property._
 import javafx.event.EventHandler
 import javafx.stage.{Stage, WindowEvent}
-
-import info.gianlucacosta.helios.fx.Includes._
-import info.gianlucacosta.helios.fx.dialogs.{Alerts, InputDialogs}
-
 import scalafx.Includes._
 import scalafx.stage.FileChooser
+
+import java.io.File
 
 
 /**

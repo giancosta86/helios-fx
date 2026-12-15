@@ -1,10 +1,10 @@
 package info.gianlucacosta.helios.fx.scene.chart
 
-import java.io.PrintWriter
-
-import scala.language.implicitConversions
 import scalafx.Includes._
 import scalafx.scene.chart.{Chart, PieChart, XYChart}
+
+import java.io.PrintWriter
+import scala.language.implicitConversions
 
 
 /**

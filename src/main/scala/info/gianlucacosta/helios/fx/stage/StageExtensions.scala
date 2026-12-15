@@ -1,9 +1,10 @@
 package info.gianlucacosta.helios.fx.stage
 
 import info.gianlucacosta.helios.fx.app.AppInfo
+import scalafx.stage.Stage
+
 import scala.collection.JavaConversions._
 import scala.language.implicitConversions
-import scalafx.stage.Stage
 
 /**
   * Stage-related utility functions

@@ -1,13 +1,13 @@
 package info.gianlucacosta.helios.fx.scene
 
-import java.io.OutputStream
 import javafx.embed.swing.SwingFXUtils
+import scalafx.Includes._
 import scalafx.scene.input.MouseEvent
+import scalafx.scene.{Node, SnapshotParameters}
 
+import java.io.OutputStream
 import javax.imageio.ImageIO
 import scala.language.implicitConversions
-import scalafx.scene.{Node, SnapshotParameters}
-import scalafx.Includes._
 
 /**
   * Generic FX node extensions

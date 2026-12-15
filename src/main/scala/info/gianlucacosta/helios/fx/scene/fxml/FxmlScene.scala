@@ -2,7 +2,6 @@ package info.gianlucacosta.helios.fx.scene.fxml
 
 import javafx.fxml.FXMLLoader
 import javafx.scene.Parent
-
 import scalafx.Includes._
 import scalafx.scene.Scene
 

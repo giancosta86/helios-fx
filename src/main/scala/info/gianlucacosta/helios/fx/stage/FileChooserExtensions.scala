@@ -1,11 +1,11 @@
 package info.gianlucacosta.helios.fx.stage
 
-import java.io.File
 import javafx.stage.Window
+import scalafx.stage.FileChooser
 
+import java.io.File
 import scala.collection.JavaConversions._
 import scala.language.implicitConversions
-import scalafx.stage.FileChooser
 
 
 object FileChooserExtensions {

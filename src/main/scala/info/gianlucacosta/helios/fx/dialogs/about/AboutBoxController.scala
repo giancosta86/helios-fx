@@ -1,8 +1,8 @@
 package info.gianlucacosta.helios.fx.dialogs.about
 
-import javafx.fxml.FXML
 import info.gianlucacosta.helios.desktop.DesktopUtils
 import info.gianlucacosta.helios.fx.app.AppInfo
+import javafx.fxml.FXML
 import scalafx.Includes._
 
 /**

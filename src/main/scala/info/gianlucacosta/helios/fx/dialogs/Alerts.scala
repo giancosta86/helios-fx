@@ -1,12 +1,12 @@
 package info.gianlucacosta.helios.fx.dialogs
 
-import java.util.function.{Consumer, Predicate}
 import javafx.scene.Node
 import javafx.scene.control.Label
 import javafx.scene.layout.Region
-
 import scalafx.scene.control.Alert
 import scalafx.scene.control.Alert.AlertType
+
+import java.util.function.{Consumer, Predicate}
 
 /**
   * Common alerts and related utilities

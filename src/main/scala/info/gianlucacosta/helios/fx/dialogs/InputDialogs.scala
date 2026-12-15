@@ -1,12 +1,12 @@
 package info.gianlucacosta.helios.fx.dialogs
 
+import info.gianlucacosta.helios.maths.DoubleUtils._
 import scalafx.Includes._
 import scalafx.event.ActionEvent
 import scalafx.geometry.{Dimension2D, Insets}
 import scalafx.scene.control.Alert.AlertType
 import scalafx.scene.control._
 import scalafx.scene.layout.VBox
-import info.gianlucacosta.helios.maths.DoubleUtils._
 
 /**
   * Shows common input dialogs

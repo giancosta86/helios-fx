@@ -1,12 +1,12 @@
 package info.gianlucacosta.helios.fx.time
 
-import java.time.Duration
 import javafx.beans.property.SimpleIntegerProperty
-
-import scala.annotation.tailrec
 import scalafx.Includes._
 import scalafx.application.Platform
 import scalafx.beans.property.ReadOnlyIntegerProperty
+
+import java.time.Duration
+import scala.annotation.tailrec
 
 /**
   * Basic clock exposing an FX <i>ticks</i> property,

@@ -1,7 +1,8 @@
 package info.gianlucacosta.helios.fx.geometry
 
-import scala.language.implicitConversions
 import scalafx.geometry.{Dimension2D, Point2D}
+
+import scala.language.implicitConversions
 
 /**
   * Generic extensions for the Point2D class

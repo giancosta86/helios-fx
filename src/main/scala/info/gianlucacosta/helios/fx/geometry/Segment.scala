@@ -1,7 +1,6 @@
 package info.gianlucacosta.helios.fx.geometry
 
 import scalafx.geometry.Point2D
-import scalafx.scene.shape.Line
 
 case class Segment(startPoint: Point2D, endPoint: Point2D) {
   /**
